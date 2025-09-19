@@ -1,0 +1,42 @@
+import React, { useState } from "react";
+import { validateTaskName } from "../utils/taskValidation";
+
+const TaskForm = ({ tasks, onAddTask, onError }) => {
+  const [taskName, setTaskName] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const error = validateTaskName(taskName, tasks);
+    if (error) {
+      onError(error);
+      return;
+    }
+    onAddTask(taskName);
+    setTaskName("");
+  };
+
+  return (
+    <form
+      className="d-flex justify-content-center align-items-center mb-4"
+      onSubmit={handleSubmit}
+    >
+      <div className="form-outline flex-fill">
+        <input
+          type="text"
+          id="taskInput"
+          className="form-control"
+          value={taskName}
+          onChange={(e) => setTaskName(e.target.value)}
+        />
+        <label className="form-label" htmlFor="taskInput">
+          Nhập tên công việc
+        </label>
+      </div>
+      <button type="submit" className="btn btn-info ms-2">
+        Thêm
+      </button>
+    </form>
+  );
+};
+
+export default TaskForm;
